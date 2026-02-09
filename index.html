@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="VISION Facility Management - Premium Hausmeisterservice in Hamburg & Umgebung. 24/7 Notdienst, professionelle Objektbetreuung für Hausverwaltungen & WEGs." />
+    <meta name="robots" content="index, follow" />
+    <title>VISION Facility Management - Premium Objektbetreuung Hamburg & Umgebung</title>
+
+    <!-- Google Fonts: Outfit (Display) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* 
+         * MODERN RESET & VARIABLES 
+         */
+        :root {
+            /* Palette: Deep Future Tech */
+            --bg-dark: #0f172a;
+            /* Slate 900 */
+            --bg-card: rgba(30, 41, 59, 0.7);
+            /* Slate 800 with opacity */
+
+            --primary: #06b6d4;
+            /* Cyan 500 */
+            --primary-glow: rgba(6, 182, 212, 0.5);
+
+            --secondary: #6366f1;
+            /* Indigo 500 */
+            --secondary-glow: rgba(99, 102, 241, 0.5);
+
+            --accent: #f43f5e;
+            /* Rose 500 (Emergency) */
+
+            --text-main: #f8fafc;
+            /* Slate 50 */
+            --text-muted: #94a3b8;
+            /* Slate 400 */
+
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+
+            --header-height: 80px;
+            --container-width: 1280px;
+
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Utilities */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--bg-dark);
+            /* Fallback */
+            color: #0f172a;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), #2dd4bf);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        .btn-emergency {
+            background: linear-gradient(135deg, var(--accent), #e11d48);
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+        }
+
+        .btn-emergency:hover {
+            box-shadow: 0 8px 25px rgba(244, 63, 94, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* 
+         * LAYOUT SECTIONS 
+         */
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: var(--bg-dark);
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: var(--header-height);
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        h1.hero-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        p.hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Ambient Background shapes */
+        .ambient-shape {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.1;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            bottom: -100px;
+            left: -100px;
+            background: var(--secondary);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, 40px);
+            }
+        }
+
+        /* Global Sections */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+
+        /* Services Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            place-items: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover .service-icon {
+            background: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.1) 20%,
+                    rgba(255, 255, 255, 0.1) 80%,
+                    transparent 100%);
+            z-index: 0;
+            display: none;
+            /* Hidden on mobile, shown via media query */
+        }
+
+        @media(min-width: 1024px) {
+            .process-steps::before {
+                display: block;
+            }
+        }
+
+        .step-card {
+            background: var(--bg-dark);
+            position: relative;
+            z-index: 1;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--bg-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            box-shadow: 0 0 0 8px var(--bg-dark);
+            /* Mask line */
+            transition: var(--transition);
+        }
+
+        .step-card:hover .step-number {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3), 0 0 0 8px var(--bg-dark);
+        }
+
+        /* Emergency Section */
+        .emergency-banner {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-radius: 50%;
+            animation: pulse-ring 3s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* FAQ Accordion */
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .accordion-content {
+            height: 0;
+            overflow: hidden;
+            color: var(--text-muted);
+            transition: height 0.3s ease;
+        }
+
+        .accordion-content p {
+            padding-bottom: 1.5rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .accordion-item.active .accordion-content {
+            height: auto;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 0 2rem;
+            background: #0b1120;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Floating Btn */
+        .float-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: float-btn-anim 3s ease-in-out infinite;
+        }
+
+        @keyframes float-btn-anim {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 70px;
+            }
+
+            h1.hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                /* Hidden */
+                transition: clip-path 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .process-steps::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0.1) 90%, transparent);
+            }
+        }
+
+        /* Reveal Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-icon">V</div>
+                    <span>VISION <span style="font-weight: 400; font-size: 0.9em; opacity: 0.7;">FM</span></span>
+                </a>
+
+                <button class="mobile-toggle" aria-label="Menü öffnen" onclick="toggleMenu()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#start">Start</a></li>
+                    <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#notdienst">Notdienst</a></li>
+                    <li><a href="#prozess">Ablauf</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="start" class="hero">
+        <!-- Background Shapes -->
+        <div class="ambient-shape shape-1"></div>
+        <div class="ambient-shape shape-2"></div>
+
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="hero-tag">Premium Hausmeisterservice</span>
+                <h1 class="hero-title">
+                    Wir kümmern uns um<br>
+                    <span class="text-gradient">Ihre Immobilie</span>.
+                </h1>
+                <p class="hero-desc">
+                    Professionelle Objektbetreuung in Hamburg & Umgebung. Vom Winterdienst bis zur technischen Kontrolle
+                    – Ihr
+                    verlässlicher Partner für Werterhalt und Sicherheit.
+                </p>
+                <div class="hero-actions">
+                    <a href="#kontakt" class="btn btn-primary">Jetzt Angebot anfragen →</a>
+                    <a href="#leistungen" class="btn btn-secondary">Leistungen ansehen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="leistungen">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Unsere <span class="text-gradient">Leistungen</span></h2>
+                <p>Umfassender Service für Hausverwaltungen und Eigentümergemeinschaften. Alles aus einer Hand.</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Card 1 -->
+                <div class="glass-card zoom-hover reveal" style="padding: 2.5rem;">
+                    <div class="service-icon">🔍</div>
+                    <h3 class="service-title">Objektkontrolle</h3>
+                    <p class="service-text">Regelmäßige Begehungen zur Früherkennung von Mängeln. Wir dokumentieren den
+                        Zustand digital und proaktiv.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card reveal" style="padding: 2.5rem; transition-delay: 100ms;">
+                    <div class="service-icon">🧹</div>
+                    <h3 class="service-title">Objektpflege</h3>
+                    <p class="service-text">Saubere Treppenhäuser und gepflegte Gemeinschaftsflächen sorgen für
+                        zufriedene Mieter und ein gutes Image.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card reveal" style="padding: 2.5rem; transition-delay: 200ms;">
+                    <div class="service-icon">🔧</div>
+                    <h3 class="service-title">Instandhaltung</h3>
+                    <p class="service-text">Sofortige Behebung von Kleinreparaturen. Auswechseln von Leuchtmitteln,
+                        Türschließern und mehr.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card reveal" style="padding: 2.5rem;">
+                    <div class="service-icon">🌳</div>
+                    <h3 class="service-title">Außenanlagen</h3>
+                    <p class="service-text">Rasenmähen, Heckenschnitt und Unkrautbeseitigung. Ihr Grundstück bleibt das
+                        ganze Jahr über repräsentativ.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card reveal" style="padding: 2.5rem; transition-delay: 100ms;">
+                    <div class="service-icon">❄️</div>
+                    <h3 class="service-title">Winterdienst</h3>
+                    <p class="service-text">Rechtssichere Schneeräumung und Glättebekämpfung gemäß der örtlichen
+                        Satzung. 24/7 Einsatzbereitschaft.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card reveal" style="padding: 2.5rem; transition-delay: 200ms;">
+                    <div class="service-icon">🤝</div>
+                    <h3 class="service-title">Koordination</h3>
+                    <p class="service-text">Wir steuern externe Handwerker und überwachen die Ausführung. Ein zentraler
+                        Ansprechpartner für Sie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="prozess" style="background: rgba(0,0,0,0.2);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>So arbeiten <span class="text-gradient-secondary">wir</span></h2>
+                <p>Transparent, strukturiert und verlässlich.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step-card reveal">
+                    <div class="step-number">1</div>
+                    <h3>Aufnahme</h3>
+                    <p style="color:var(--text-muted); margin-top:0.5rem; font-size:0.9rem;">Begehung und Bedarfsanalyse
+                        vor Ort.</p>
+                </div>
+                <div class="step-card reveal" style="transition-delay: 100ms;">
+                    <div class="step-number">2</div>
+                    <h3>Planung</h3>
+                    <p style="color:var(--text-muted); margin-top:0.5rem; font-size:0.9rem;">Individuelles Konzept und
+                        Leistungsverzeichnis.</p>
+                </div>
+                <div class="step-card reveal" style="transition-delay: 200ms;">
+                    <div class="step-number">3</div>
+                    <h3>Start</h3>
+                    <p style="color:var(--text-muted); margin-top:0.5rem; font-size:0.9rem;">Einweisung des festen
+                        Hausmeisters und Schlüsselübergabe.</p>
+                </div>
+                <div class="step-card reveal" style="transition-delay: 300ms;">
+                    <div class="step-number">4</div>
+                    <h3>Betreuung</h3>
+                    <p style="color:var(--text-muted); margin-top:0.5rem; font-size:0.9rem;">Regelmäßige Pflege und
+                        digitale Berichterstattung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Banner -->
+    <section id="notdienst" style="padding: 0;">
+        <div class="container">
+            <div class="glass-card emergency-banner reveal">
+                <div class="pulse-ring"></div>
+                <div style="position: relative; z-index: 2;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">24/7 Notdienst</h2>
+                    <p style="max-width: 600px; margin: 0 auto 2rem; color: #cbd5e1;">
+                        Bei Wasserrohrbruch, Heizungsausfall oder Sturmschäden sind wir sofort zur Stelle.
+                        Rund um die Uhr, 365 Tage im Jahr.
+                    </p>
+                    <a href="tel:+494012345678" class="btn btn-emergency">
+                        <span style="font-size: 1.2rem;">📞</span> Jetzt Notdienst rufen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header reveal">
+                <h2>Häufige Fragen</h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Was zählt zu Kleinreparaturen?</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Dazu gehören einfache Instandsetzungsarbeiten wie der Austausch von Leuchtmitteln, Reparatur
+                            tropfender Hähne, Einstellung von Türschließern oder das Befestigen loser Teile. Alles, was
+                            ohne großen Materialaufwand und Spezialwerkzeug sofort erledigt werden kann.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Wie schnell sind Sie im Notfall vor Ort?</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Im Bereich Hamburg & Umgebung garantieren wir bei Notfällen (z.B. Wasserrohrbruch) eine
+                            Reaktionszeit
+                            von unter 2 Stunden, um Folgeschäden zu minimieren.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Erhalte ich einen festen Ansprechpartner?</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Ja, für jedes Objekt wird ein fester Hausmeister sowie ein direkter Objektleiter zugeteilt.
+                            Dies gewährleistet kurze Kommunikationswege und Objektkenntnis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontakt" style="padding-bottom: 8rem;">
+        <div class="container">
+            <div class="glass-card reveal" style="padding: 3rem; max-width: 900px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2>Kontakt aufnehmen</h2>
+                    <p style="color: var(--text-muted);">Lassen Sie uns über Ihre Immobilie sprechen.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem;">
+                    <!-- Info -->
+                    <div>
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="margin-bottom: 0.5rem; color: var(--primary);">Anschrift</h3>
+                            <p style="color: var(--text-muted);">
+                                VISION Facility Management<br>
+                                Musterstraße 123<br>
+                                20095 Hamburg
+                            </p>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="margin-bottom: 0.5rem; color: var(--primary);">Kontakt</h3>
+                            <p style="color: var(--text-muted);">
+                                Tel: <a href="tel:+4940123456" style="color: white;">+49 40 123 456</a><br>
+                                Mail: <a href="mailto:info@vision-fm.de" style="color: white;">info@vision-fm.de</a>
+                            </p>
+                        </div>
+                        <div>
+                            <a href="https://wa.me/49123456789" class="btn btn-secondary" style="width: 100%;">
+                                <span style="font-size: 1.2rem;">💬</span> WhatsApp Chat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form onsubmit="event.preventDefault(); alert('Vielen Dank für Ihre Anfrage! (Demo)');">
+                        <div style="margin-bottom: 1rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Name</label>
+                            <input type="text"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white;"
+                                required>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">E-Mail</label>
+                            <input type="email"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white;"
+                                required>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Nachricht</label>
+                            <textarea rows="4"
+                                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white;"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Absenden</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <p>&copy; 2026 VISION Facility Management Hamburg & Umgebung.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#">Impressum</a>
+                <a href="#">Datenschutz</a>
+                <a href="#">AGB</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Buttons -->
+    <a href="tel:+494012345678" class="btn btn-emergency float-btn">🚨 Notdienst</a>
+
+    <script>
+        // Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Accordion
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+
+            // Auto close others (optional)
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                if (el !== item) {
+                    el.classList.remove('active');
+                    el.querySelector('.accordion-content').style.height = 0;
+                }
+            });
+
+            item.classList.toggle('active');
+            const content = item.querySelector('.accordion-content');
+            if (item.classList.contains('active')) {
+                content.style.height = content.scrollHeight + "px";
+            } else {
+                content.style.height = 0;
+            }
+        }
+    </script>
+</body>
+
+</html>
